@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: fct_member_pdc
+    description: Adherence facts per member and measure class.
+    columns:
+      - name: member_class_key
+        data_tests: [unique, not_null]
+      - name: member_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_members')
+                field: member_id
+      - name: contract_id
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["H1111", "H2222", "H3333"]
+      - name: measure_class
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["diabetes", "ras", "statin"]
+      - name: eligible
+        data_tests: [not_null]
+      - name: exclusion_reason
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["hospice", "esrd", "disenrolled", "fewer_than_two_fills"]
+      - name: adherent
+        data_tests: [not_null]
+      - name: naive_adherent
+        data_tests: [not_null]
+
+  - name: mart_measure_rates
+    columns:
+      - name: contract_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_members')
+                field: contract_id
+      - name: measure_class
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["diabetes", "ras", "statin"]
+      - name: eligible
+        data_tests: [not_null]
+      - name: rate
+        data_tests: [not_null]
+
+  - name: mart_gap_days
+    columns:
+      - name: member_class_key
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["unrecoverable", "at_risk", "on_track"]
+      - name: remaining_gap_days
+        data_tests: [not_null]

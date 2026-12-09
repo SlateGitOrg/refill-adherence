@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: stg_members
+    columns:
+      - name: member_id
+        data_tests: [unique, not_null]
+      - name: contract_id
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["H1111", "H2222", "H3333"]
+      - name: hospice_flag
+        data_tests: [not_null]
+      - name: esrd_flag
+        data_tests: [not_null]
+
+  - name: stg_enrollment
+    columns:
+      - name: member_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_members')
+                field: member_id
+      - name: start_date
+        data_tests: [not_null]
+      - name: end_date
+        data_tests: [not_null]
+
+  - name: stg_pharmacy_claims
+    columns:
+      - name: claim_id
+        data_tests: [unique, not_null]
+      - name: member_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_members')
+                field: member_id
+      - name: ndc
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_drug_reference')
+                field: ndc
+      - name: days_supply
+        data_tests: [not_null]
+      - name: claim_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["paid", "reversal"]
+      - name: reversal_of_claim_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_pharmacy_claims')
+                field: claim_id
+
+  - name: stg_inpatient_stays
+    columns:
+      - name: member_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_members')
+                field: member_id
+
+  - name: stg_drug_reference
+    columns:
+      - name: ndc
+        data_tests: [unique, not_null]
+      - name: ingredient
+        data_tests: [not_null]
+      - name: measure_class
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["diabetes", "ras", "statin"]

@@ -1,0 +1,22 @@
+name: refill_adherence
+version: "0.1.0"
+config-version: 2
+profile: refill_adherence
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+vars:
+  measurement_year: 2025
+  as_of_date: "2025-09-30"
+  data_dir: "../data"
+
+models:
+  refill_adherence:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table

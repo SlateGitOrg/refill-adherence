@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: int_paid_fills
+    description: Paid fills in the measurement year after netting reversals.
+    columns:
+      - name: claim_id
+        data_tests: [unique, not_null]
+      - name: member_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_members')
+                field: member_id
+      - name: measure_class
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["diabetes", "ras", "statin"]
+      - name: days_supply
+        data_tests: [not_null]
+
+  - name: int_fills_shifted
+    description: Same-ingredient overlap shifting by the closed form (running max, running sum).
+    columns:
+      - name: claim_id
+        data_tests: [unique, not_null]
+      - name: shifted_start
+        data_tests: [not_null]
+      - name: shifted_end
+        data_tests: [not_null]
+
+  - name: int_fills_shifted_recursive
+    description: The same shift as a recursive CTE, used to prove the closed form.
+    columns:
+      - name: claim_id
+        data_tests: [unique, not_null]
+
+  - name: int_inpatient_days
+    columns:
+      - name: member_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_members')
+                field: member_id
+
+  - name: int_coverage_islands
+    columns:
+      - name: member_id
+        data_tests: [not_null]
+      - name: measure_class
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["diabetes", "ras", "statin"]
+
+  - name: int_class_coverage
+    columns:
+      - name: member_class_key
+        data_tests: [unique, not_null]
+      - name: denominator_days
+        data_tests: [not_null]
+      - name: covered_days
+        data_tests: [not_null]

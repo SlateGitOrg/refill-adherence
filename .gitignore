@@ -1,0 +1,14 @@
+/.tmp/
+/.venv/
+__pycache__/
+*.pyc
+/.pytest_cache/
+/.ruff_cache/
+/dist/
+/build/
+*.egg-info/
+/data/
+/work/
+/warehouse/target/
+/warehouse/logs/
+/warehouse/dbt_packages/

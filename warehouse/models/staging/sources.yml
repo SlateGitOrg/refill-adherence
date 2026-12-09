@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Generated Parquet files, read in place by dbt-duckdb.
+    meta:
+      external_location: "read_parquet('{{ var('data_dir') }}/{name}.parquet')"
+    tables:
+      - name: members
+      - name: enrollment
+      - name: pharmacy_claims
+      - name: inpatient_stays
+      - name: drug_reference
